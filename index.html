@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Mahipal Padhiyar | Orthopedic Surgeon</title>
+  <meta
+    name="description"
+    content="Dr. Mahipal Padhiyar — Orthopedic Surgeon offering compassionate care, advanced treatment, and a personalized approach for better recovery."
+  />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== FIXED ADAPTIVE HEADER / NAVBAR ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Brand Logo using user-provided logo.png with crisp dark/light adaptation -->
+      <a href="index.html" class="brand-logo" aria-label="Dr. Mahipal Padhiyar Home">
+        <div class="logo-composite">
+          <img
+            src="logo.png"
+            alt="Dr. Mahipal Padhiyar Logo"
+            class="logo-layer logo-emblem"
+          />
+          <img
+            src="logo.png"
+            alt=""
+            aria-hidden="true"
+            class="logo-layer logo-wordmark"
+          />
+        </div>
+      </a>
+
+      <!-- Desktop Navigation inside Glassmorphism Pill Card (Dedicated Pages) -->
+      <nav class="desktop-nav nav-glass-pill" id="desktopNav" aria-label="Primary Navigation">
+        <span class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></span>
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link is-active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn-header-cta"
+          data-open-booking
+          aria-label="Book Appointment"
+        >
+          <svg class="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+            <line x1="16" y1="2.5" x2="16" y2="6"></line>
+            <line x1="8" y1="2.5" x2="8" y2="6"></line>
+            <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"></path>
+          </svg>
+          <span>Book Appointment</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="16" y2="10"></line>
+            <polyline points="11 5 16 10 11 15"></polyline>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <nav aria-label="Mobile Navigation">
+          <ul class="mobile-nav-list">
+            <li><a href="index.html" class="mobile-nav-link is-active">Home</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About</a></li>
+            <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+            <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="btn-primary mobile-drawer-cta" data-open-booking>
+          <span>Book an Appointment</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="16" y2="10"></line>
+            <polyline points="11 5 16 10 11 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home" data-header-theme="dark" aria-label="Dr. Mahipal Padhiyar Orthopedic Hero">
+      <!-- Background Layer: Custom Generated Surgical Photography + Cinematic Scrims -->
+      <div class="hero-bg" aria-hidden="true">
+        <img
+          src="images/home/hero-surgeon-bg.jpg"
+          alt=""
+          class="hero-bg-image"
+          id="heroBgImage"
+        />
+        <div class="hero-scrim-desktop"></div>
+        <div class="hero-scrim-mobile"></div>
+        <div class="hero-vignette-top"></div>
+        <div class="hero-vignette-bottom"></div>
+        <div class="hero-cyan-glow"></div>
+
+        <!-- Subtle Geometric Stepped Blocks (Bottom-Left) matching reference -->
+        <div class="geo-blocks">
+          <span class="geo-block geo-block--1"></span>
+          <span class="geo-block geo-block--2"></span>
+          <span class="geo-block geo-block--3"></span>
+          <span class="geo-block geo-block--4"></span>
+        </div>
+      </div>
+
+      <!-- ==================== HERO MAIN CONTENT ==================== -->
+      <div class="container hero-main">
+        <div class="hero-grid">
+          <!-- Left Column: Typography & CTAs -->
+          <div class="hero-content">
+            <p class="hero-eyebrow reveal-item" style="--delay: 120ms;">
+              ORTHOPEDIC SURGEON
+            </p>
+
+            <h1 class="hero-title">
+              <span class="title-line reveal-item" style="--delay: 220ms;">
+                Your Orthopedic
+              </span>
+              <span class="title-line reveal-item" style="--delay: 320ms;">
+                Health Is <span class="title-accent">Our Priority</span>
+              </span>
+            </h1>
+
+            <p class="hero-subtitle reveal-item" style="--delay: 420ms;">
+              Compassionate care, advanced treatment<br class="desktop-br" />
+              and a personalized approach.
+            </p>
+
+            <div class="hero-ctas reveal-item" style="--delay: 520ms;">
+              <button type="button" class="btn-primary" data-open-booking>
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span class="btn-label">Book an Appointment</span>
+                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="10" x2="16" y2="10"></line>
+                  <polyline points="11 5 16 10 11 15"></polyline>
+                </svg>
+              </button>
+
+              <a href="#about-section" class="btn-secondary" id="learnMoreBtn">
+                <span>Learn More</span>
+                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="10" x2="16" y2="10"></line>
+                  <polyline points="11 5 16 10 11 15"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right-Center Floating Glassmorphism Feature Card -->
+          <div class="hero-card-wrap reveal-card" style="--delay: 460ms;">
+            <div class="glass-card-aura" aria-hidden="true"></div>
+            <div class="glass-card" id="glassCard" role="region" aria-label="Key Care Pillars">
+              <div class="glass-card-specular" aria-hidden="true"></div>
+              <div class="glass-card-shine" aria-hidden="true"></div>
+
+              <div class="glass-card-header">
+                <span class="glass-card-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>ORTHOPEDIC EXCELLENCE</span>
+                </span>
+                <svg class="glass-card-pulse" viewBox="0 0 28 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M1 8h5.5l2.3-5.2L12.5 13l3.2-8.2L18 8h9"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <ul class="pillar-list">
+                <!-- Pillar 1: Advanced Treatment -->
+                <li class="pillar-item reveal-pillar" style="--delay: 620ms;">
+                  <div class="pillar-icon-box" aria-hidden="true">
+                    <div class="pillar-icon">
+                      <svg viewBox="0 0 40 40" fill="none">
+                        <path
+                          d="M16 7h8v9h9v8h-9v9h-8v-9H7v-8h9V7Z"
+                          fill="url(#cyanGlassFill1)"
+                          stroke="url(#cyanStroke1)"
+                          stroke-width="2"
+                          stroke-linejoin="round"
+                        />
+                        <defs>
+                          <linearGradient id="cyanGlassFill1" x1="7" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8DF3FF" stop-opacity="0.38" />
+                            <stop offset="1" stop-color="#1AB7CC" stop-opacity="0.16" />
+                          </linearGradient>
+                          <linearGradient id="cyanStroke1" x1="7" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#EEFCFF" />
+                            <stop offset="1" stop-color="#3AD2E6" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="pillar-text">
+                    <span class="pillar-title">Advanced Treatment</span>
+                    <span class="pillar-caption">Precision surgical protocols</span>
+                  </div>
+                  <svg class="pillar-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <polyline points="6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </li>
+
+                <!-- Pillar 2: Personalized Care -->
+                <li class="pillar-item reveal-pillar" style="--delay: 740ms;">
+                  <div class="pillar-icon-box" aria-hidden="true">
+                    <div class="pillar-icon">
+                      <svg viewBox="0 0 40 40" fill="none">
+                        <path
+                          d="M7.5 18.5 13 13l5 3.5L23.5 12l4.5 3.5 4.5 3"
+                          stroke="url(#cyanStroke2)"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M13 13 7 19l6.2 6.2c1.1 1.1 2.8 1.2 4 .2l1.8-1.4m8-8.5L33 21l-5.8 5.8c-1.1 1.1-2.8 1.2-4 .2l-4.7-3.8"
+                          fill="url(#cyanGlassFill2)"
+                          stroke="url(#cyanStroke2)"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M14.5 26.5 17 24m2.2 4.5 2.3-2.3m2.7 2.8 1.8-1.8"
+                          stroke="#C6F8FF"
+                          stroke-width="1.9"
+                          stroke-linecap="round"
+                        />
+                        <defs>
+                          <linearGradient id="cyanGlassFill2" x1="7" y1="12" x2="33" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8DF3FF" stop-opacity="0.34" />
+                            <stop offset="1" stop-color="#1AB7CC" stop-opacity="0.14" />
+                          </linearGradient>
+                          <linearGradient id="cyanStroke2" x1="7" y1="12" x2="33" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#EEFCFF" />
+                            <stop offset="1" stop-color="#3AD2E6" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="pillar-text">
+                    <span class="pillar-title">Personalized Care</span>
+                    <span class="pillar-caption">Tailored recovery roadmaps</span>
+                  </div>
+                  <svg class="pillar-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <polyline points="6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </li>
+
+                <!-- Pillar 3: Better Recovery -->
+                <li class="pillar-item reveal-pillar" style="--delay: 860ms;">
+                  <div class="pillar-icon-box" aria-hidden="true">
+                    <div class="pillar-icon">
+                      <svg viewBox="0 0 40 40" fill="none">
+                        <path
+                          d="M20 33.2S7.5 25.5 7.5 15.8C7.5 11.4 10.9 8 15.2 8c2.4 0 4 1.2 4.8 2.6C20.8 9.2 22.4 8 24.8 8c4.3 0 7.7 3.4 7.7 7.8 0 9.7-12.5 17.4-12.5 17.4Z"
+                          fill="url(#cyanGlassFill3)"
+                          stroke="url(#cyanStroke3)"
+                          stroke-width="2"
+                          stroke-linejoin="round"
+                        />
+                        <defs>
+                          <linearGradient id="cyanGlassFill3" x1="8" y1="8" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8DF3FF" stop-opacity="0.4" />
+                            <stop offset="1" stop-color="#1AB7CC" stop-opacity="0.16" />
+                          </linearGradient>
+                          <linearGradient id="cyanStroke3" x1="8" y1="8" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#EEFCFF" />
+                            <stop offset="1" stop-color="#3AD2E6" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="pillar-text">
+                    <span class="pillar-title">Better Recovery</span>
+                    <span class="pillar-caption">Restoring confident mobility</span>
+                  </div>
+                  <svg class="pillar-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <polyline points="6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION (WARM WHITE, FULL HEIGHT) ==================== -->
+    <section
+      class="about-section"
+      id="about-section"
+      data-header-theme="light"
+      aria-labelledby="aboutHeading"
+    >
+      <div class="about-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container about-container">
+        <div class="about-grid">
+          <!-- Left Column: Joint Blueprint Accent + Generous Portrait + Overlapping Glass Card -->
+          <div class="about-media" data-animate>
+            <svg class="about-decor-joint" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <circle cx="90" cy="90" r="78" stroke="#18B6B5" stroke-width="1.2" stroke-dasharray="5 7" />
+              <circle cx="90" cy="90" r="56" stroke="#0B2D52" stroke-width="1" stroke-opacity="0.45" />
+              <path
+                d="M78 24c0 24-8 34-8 44 0 9 9 14 20 14s20-5 20-14c0-10-8-20-8-44"
+                stroke="#0B2D52"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M70 106c6-7 13-9 20-9s14 2 20 9c-4 12-8 24-8 48M70 106c4 12 8 24 8 48"
+                stroke="#0B2D52"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+              <path d="M56 90h68" stroke="#18B6B5" stroke-width="1.2" stroke-linecap="round" />
+              <circle cx="90" cy="90" r="4" fill="#18B6B5" />
+            </svg>
+
+            <div class="about-portrait-frame">
+              <img
+                src="images/home/about-doctor.png"
+                alt="Dr. Mahipal Padhiyar, Orthopedic Surgeon"
+                class="about-portrait-img"
+              />
+            </div>
+
+            <!-- Glassmorphism Card overlapping portrait's lower edge -->
+            <div class="about-glass-card" role="region" aria-label="Orthopedic Care Highlights">
+              <div class="about-glass-shine" aria-hidden="true"></div>
+              <ul class="about-highlights">
+                <li class="about-highlight-item" style="--item-delay: 260ms;">
+                  <span class="about-highlight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.5 4.5 5.8v5.7c0 5 3.2 9.4 7.5 10.5 4.3-1.1 7.5-5.5 7.5-10.5V5.8L12 2.5Z" />
+                      <polyline points="9 12.2 11.2 14.4 15.5 9.8" />
+                    </svg>
+                  </span>
+                  <div class="about-highlight-copy">
+                    <span class="about-highlight-title">Precision Surgery</span>
+                    <span class="about-highlight-sub">Joint &amp; trauma</span>
+                  </div>
+                </li>
+
+                <li class="about-highlight-item" style="--item-delay: 350ms;">
+                  <span class="about-highlight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20.5S4 15.2 4 9.5A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20 9.5c0 5.7-8 11-8 11Z" />
+                      <path d="M9.5 11.5h5M12 9v5" />
+                    </svg>
+                  </span>
+                  <div class="about-highlight-copy">
+                    <span class="about-highlight-title">Patient-First</span>
+                    <span class="about-highlight-sub">Honest guidance</span>
+                  </div>
+                </li>
+
+                <li class="about-highlight-item" style="--item-delay: 440ms;">
+                  <span class="about-highlight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 12 7 12 9.5 6 13.5 18 16.5 10 18.5 12 21 12" />
+                    </svg>
+                  </span>
+                  <div class="about-highlight-copy">
+                    <span class="about-highlight-title">Guided Recovery</span>
+                    <span class="about-highlight-sub">Lasting mobility</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Spacious Editorial Bio, Orthopedic Focus Tiles & CTA -->
+          <div class="about-content" data-animate>
+            <div class="about-eyebrow-row">
+              <span class="about-eyebrow">ABOUT DR. MAHIPAL PADHIYAR</span>
+              <svg class="about-bone-badge" viewBox="0 0 36 16" fill="none" aria-hidden="true">
+                <path
+                  d="M6.5 4.2a2.8 2.8 0 1 0-2.1 4.6h.1a2.8 2.8 0 1 0 2.1 4.6c1-.9 2-2.2 3.4-2.2h16c1.4 0 2.4 1.3 3.4 2.2a2.8 2.8 0 1 0 2.1-4.6h-.1a2.8 2.8 0 1 0-2.1-4.6c-1 .9-2 2.2-3.4 2.2H10c-1.4 0-2.4-1.3-3.5-2.2Z"
+                  stroke="#18B6B5"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <h2 class="about-heading" id="aboutHeading">
+              Dedicated to Restoring<br />
+              Movement &amp; Quality of Life
+            </h2>
+
+            <div class="about-divider" aria-hidden="true"></div>
+
+            <p class="about-bio">
+              Dr. Mahipal Padhiyar blends minimally invasive surgical precision with
+              thoughtful diagnostics to treat joint, bone, and spine conditions—helping
+              every patient return to pain-free movement with confidence.
+            </p>
+
+            <!-- Clean Minimal Orthopedic Focus Cards (scannable, spacious, zero text bulk) -->
+            <div class="about-pillars-grid" aria-label="Orthopedic Care Focus">
+              <div class="about-mini-card">
+                <span class="about-mini-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M9.5 8.5c0 1.8 1 2.8 2.5 2.8s2.5-1 2.5-2.8M9.5 15.5c0-1.8 1-2.8 2.5-2.8s2.5 1 2.5 2.8" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="about-mini-title">Joint Preservation</span>
+                  <span class="about-mini-sub">Knee &amp; hip care</span>
+                </div>
+              </div>
+
+              <div class="about-mini-card">
+                <span class="about-mini-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18M8 7h8M7 12h10M8 17h8" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="about-mini-title">Spine &amp; Trauma</span>
+                  <span class="about-mini-sub">Precision stabilization</span>
+                </div>
+              </div>
+
+              <div class="about-mini-card">
+                <span class="about-mini-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 13h4l2.5-6 3 12 2.5-6h4" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="about-mini-title">Sports Rehab</span>
+                  <span class="about-mini-sub">Active recovery</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="about.html" class="btn-about">
+                <span class="btn-about-shine" aria-hidden="true"></span>
+                <span>Meet Dr. Mahipal</span>
+                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="10" x2="16" y2="10"></line>
+                  <polyline points="11 5 16 10 11 15"></polyline>
+                </svg>
+              </a>
+
+              <button type="button" class="btn-about-secondary" data-open-booking>
+                <span>Schedule Consultation</span>
+                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="10" x2="16" y2="10"></line>
+                  <polyline points="11 5 16 10 11 15"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== APPOINTMENT MODAL (Interactive CTA Feedback) ==================== -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-glass">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="modal-eyebrow">CONSULTATION REQUEST</span>
+      <h2 class="modal-title" id="modalTitle">Book an Appointment</h2>
+      <p class="modal-desc">
+        Schedule a consultation with Dr. Mahipal Padhiyar for personalized orthopedic care.
+      </p>
+
+      <form class="booking-form" id="bookingForm">
+        <div class="form-row">
+          <label class="form-label" for="patientName">Full Name</label>
+          <input class="form-input" id="patientName" type="text" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="form-label" for="patientPhone">Phone Number</label>
+            <input class="form-input" id="patientPhone" type="tel" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="preferredDate">Preferred Date</label>
+            <input class="form-input" id="preferredDate" type="date" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="concernType">Concern / Specialty</label>
+          <select class="form-input" id="concernType">
+            <option value="joint">Joint Replacement &amp; Knee Care</option>
+            <option value="sports">Sports Injury &amp; Arthroscopy</option>
+            <option value="spine">Spine &amp; Fracture Care</option>
+            <option value="general">General Orthopedic Consultation</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary modal-submit">
+          <span class="btn-label">Confirm Request</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="16" y2="10"></line>
+            <polyline points="11 5 16 10 11 15"></polyline>
+          </svg>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
