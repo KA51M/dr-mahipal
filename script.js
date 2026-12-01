@@ -98,9 +98,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------------------------------------------------------------------------
   const siteHeader = document.getElementById("siteHeader");
   const heroSection = document.querySelector(".hero");
+  const siteFooter = document.getElementById("footer");
   const lightSections = document.querySelectorAll('[data-header-theme="light"]');
 
   let heroThreshold = 600;
+  let footerThreshold = Infinity;
   let lastScrolled = null;
   let lastLight = null;
 
@@ -108,6 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const headerH = siteHeader ? siteHeader.offsetHeight : 72;
     if (heroSection) {
       heroThreshold = Math.max(200, heroSection.offsetTop + heroSection.offsetHeight - Math.round(headerH * 0.7));
+    }
+    if (siteFooter) {
+      footerThreshold = siteFooter.offsetTop - Math.round(headerH * 0.7);
     }
   };
 
@@ -126,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
     headerTicking = false;
     const y = window.scrollY || window.pageYOffset || 0;
     const scrolled = y > 24;
-    const isLight = lightSections.length > 0 && y >= heroThreshold;
+    const isLight = lightSections.length > 0 && y >= heroThreshold && y < footerThreshold;
     applyHeaderClasses(scrolled, isLight);
   };
 
@@ -165,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
-              const parentSection = entry.target.closest(".about-section");
+              const parentSection = entry.target.closest(".about-section, .roadmap-section");
               if (parentSection) parentSection.classList.add("is-in-view");
               observer.unobserve(entry.target);
             }
@@ -176,6 +181,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
       animatedBlocks.forEach((el) => revealObserver.observe(el));
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2.85. Interactive Clinical Roadmap Horizontal Rail & Node Sync
+  // ---------------------------------------------------------------------------
+  const roadmapSection = document.getElementById("roadmap-section");
+  const roadmapCards = document.querySelectorAll(".roadmap-card");
+  const roadmapSteps = document.querySelectorAll(".roadmap-step");
+  const railPercentages = {
+    1: "0%",
+    2: "33.33%",
+    3: "66.67%",
+    4: "100%",
+  };
+
+  const setActiveRoadmapPhase = (stepNum) => {
+    if (!roadmapSection) return;
+    const step = Number(stepNum) || 4;
+    roadmapSection.style.setProperty("--rail-fill", railPercentages[step] || "100%");
+
+    roadmapSteps.forEach((stepEl) => {
+      const nodeNum = Number(stepEl.getAttribute("data-step-node"));
+      stepEl.classList.toggle("is-lit", nodeNum <= step);
+      stepEl.classList.toggle("is-current", nodeNum === step);
+    });
+
+    roadmapCards.forEach((card) => {
+      const cardNum = Number(card.getAttribute("data-step"));
+      card.classList.toggle("is-highlighted", cardNum === step && step !== 4);
+    });
+  };
+
+  if (roadmapSection && roadmapCards.length) {
+    let lockedPhase = 4;
+    setActiveRoadmapPhase(4);
+
+    roadmapCards.forEach((card) => {
+      const stepNum = Number(card.getAttribute("data-step"));
+      card.addEventListener("mouseenter", () => setActiveRoadmapPhase(stepNum));
+      card.addEventListener("focus", () => setActiveRoadmapPhase(stepNum));
+      card.addEventListener("click", () => {
+        lockedPhase = stepNum;
+        setActiveRoadmapPhase(stepNum);
+      });
+    });
+
+    roadmapSection.addEventListener("mouseleave", () => {
+      setActiveRoadmapPhase(lockedPhase);
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -258,8 +312,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const concernType = document.getElementById("concernType");
+
   openBookingTriggers.forEach((btn) => {
     btn.addEventListener("click", () => {
+      const concern = btn.getAttribute("data-concern");
+      if (concern && concernType) {
+        concernType.value = concern;
+      }
       setMenuOpen(false);
       toggleModal(true);
     });
