@@ -94,74 +94,60 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // 2.5. Scroll-Adaptive Header & Light-Background Logo Contrast Detection
+  // 2.5. Zero-Reflow Scroll-Adaptive Header (Dark Hero <-> Light Surface)
   // ---------------------------------------------------------------------------
   const siteHeader = document.getElementById("siteHeader");
   const heroSection = document.querySelector(".hero");
+  const lightSections = document.querySelectorAll('[data-header-theme="light"]');
 
-  const getRgbBrightness = (colorStr) => {
-    const match = colorStr && colorStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-    if (!match) return null;
-    const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
-    if (alpha < 0.25) return null;
-    const r = Number(match[1]);
-    const g = Number(match[2]);
-    const b = Number(match[3]);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  let heroThreshold = 600;
+  let lastScrolled = null;
+  let lastLight = null;
+
+  const measureThreshold = () => {
+    const headerH = siteHeader ? siteHeader.offsetHeight : 72;
+    if (heroSection) {
+      heroThreshold = Math.max(200, heroSection.offsetTop + heroSection.offsetHeight - Math.round(headerH * 0.7));
+    }
   };
 
-  const detectLightSurfaceUnderHeader = () => {
-    if (!siteHeader) return false;
-    const headerHeight = siteHeader.offsetHeight || 80;
-
-    // Check element directly below the header center (temporarily ignore pointer-events on header)
-    const prevPointerEvents = siteHeader.style.pointerEvents;
-    siteHeader.style.pointerEvents = "none";
-    const sampleY = Math.min(window.innerHeight - 1, Math.round(headerHeight * 0.65));
-    let el = document.elementFromPoint(Math.round(window.innerWidth / 2), sampleY);
-    siteHeader.style.pointerEvents = prevPointerEvents;
-
-    while (el && el !== document.documentElement) {
-      if (el.dataset && el.dataset.headerTheme === "light") return true;
-      if (el.dataset && el.dataset.headerTheme === "dark") return false;
-      const bg = window.getComputedStyle(el).backgroundColor;
-      const brightness = getRgbBrightness(bg);
-      if (brightness !== null) {
-        return brightness > 165;
-      }
-      el = el.parentElement;
+  const applyHeaderClasses = (scrolled, isLight) => {
+    if (!siteHeader) return;
+    if (scrolled !== lastScrolled || isLight !== lastLight) {
+      lastScrolled = scrolled;
+      lastLight = isLight;
+      siteHeader.classList.toggle("is-scrolled", scrolled && !isLight);
+      siteHeader.classList.toggle("is-light-surface", isLight);
     }
-
-    // Fallback: if scrolled past the dark hero into standard light page sections
-    if (heroSection) {
-      const heroRect = heroSection.getBoundingClientRect();
-      if (heroRect.bottom <= headerHeight * 0.7) {
-        return true;
-      }
-    }
-    return false;
   };
 
   let headerTicking = false;
-  const updateHeaderState = () => {
+  const updateHeaderOnScroll = () => {
     headerTicking = false;
-    if (!siteHeader) return;
-    const scrolled = window.scrollY > 24;
-    const lightSurface = detectLightSurfaceUnderHeader();
-    siteHeader.classList.toggle("is-scrolled", scrolled && !lightSurface);
-    siteHeader.classList.toggle("is-light-surface", lightSurface);
+    const y = window.scrollY || window.pageYOffset || 0;
+    const scrolled = y > 24;
+    const isLight = lightSections.length > 0 && y >= heroThreshold;
+    applyHeaderClasses(scrolled, isLight);
   };
 
   const onHeaderScroll = () => {
     if (!headerTicking) {
       headerTicking = true;
-      requestAnimationFrame(updateHeaderState);
+      requestAnimationFrame(updateHeaderOnScroll);
     }
   };
 
+  measureThreshold();
+  updateHeaderOnScroll();
   window.addEventListener("scroll", onHeaderScroll, { passive: true });
-  window.addEventListener("resize", onHeaderScroll, { passive: true });
-  updateHeaderState();
+  window.addEventListener("load", () => {
+    measureThreshold();
+    updateHeaderOnScroll();
+  });
+  window.addEventListener("resize", () => {
+    measureThreshold();
+    updateHeaderOnScroll();
+  }, { passive: true });
 
   // ---------------------------------------------------------------------------
   // 2.75. Scroll Reveal Observer for Sections Below Hero

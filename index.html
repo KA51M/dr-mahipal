@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261201c" />
 </head>
 <body>
   <!-- ==================== FIXED ADAPTIVE HEADER / NAVBAR ==================== -->
@@ -121,6 +121,8 @@
           alt=""
           class="hero-bg-image"
           id="heroBgImage"
+          decoding="async"
+          fetchpriority="high"
         />
         <div class="hero-scrim-desktop"></div>
         <div class="hero-scrim-mobile"></div>
@@ -143,7 +145,8 @@
           <!-- Left Column: Typography & CTAs -->
           <div class="hero-content">
             <p class="hero-eyebrow reveal-item" style="--delay: 120ms;">
-              ORTHOPEDIC SURGEON
+              <span>ORTHOPEDIC SURGEON</span>
+              <span class="eyebrow-dash" aria-hidden="true"></span>
             </p>
 
             <h1 class="hero-title">
@@ -171,6 +174,10 @@
               </button>
 
               <a href="#about-section" class="btn-secondary" id="learnMoreBtn">
+                <svg class="icon-play-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5"></circle>
+                  <polygon points="10.2 8.8 15.6 12 10.2 15.2" fill="currentColor" stroke="none"></polygon>
+                </svg>
                 <span>Learn More</span>
                 <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="4" y1="10" x2="16" y2="10"></line>
@@ -230,7 +237,7 @@
                     </div>
                   </div>
                   <div class="pillar-text">
-                    <span class="pillar-title">Advanced Treatment</span>
+                    <span class="pillar-title">Advanced<br class="mobile-br" /> Treatment</span>
                     <span class="pillar-caption">Precision surgical protocols</span>
                   </div>
                   <svg class="pillar-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -278,7 +285,7 @@
                     </div>
                   </div>
                   <div class="pillar-text">
-                    <span class="pillar-title">Personalized Care</span>
+                    <span class="pillar-title">Personalized<br class="mobile-br" /> Care</span>
                     <span class="pillar-caption">Tailored recovery roadmaps</span>
                   </div>
                   <svg class="pillar-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -312,7 +319,7 @@
                     </div>
                   </div>
                   <div class="pillar-text">
-                    <span class="pillar-title">Better Recovery</span>
+                    <span class="pillar-title">Better<br class="mobile-br" /> Recovery</span>
                     <span class="pillar-caption">Restoring confident mobility</span>
                   </div>
                   <svg class="pillar-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -360,9 +367,11 @@
 
             <div class="about-portrait-frame">
               <img
-                src="images/home/about-doctor.png"
+                src="images/home/about-doctor.jpg"
                 alt="Dr. Mahipal Padhiyar, Orthopedic Surgeon"
                 class="about-portrait-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -556,6 +565,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261201c"></script>
 </body>
 </html>

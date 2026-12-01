@@ -267,22 +267,19 @@ img {
 .site-header.is-scrolled {
   padding-top: 0.72rem;
   padding-bottom: 0.72rem;
-  background: rgba(3, 21, 36, 0.78);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border-bottom-color: rgba(135, 224, 245, 0.14);
-  box-shadow: 0 10px 32px rgba(2, 10, 20, 0.38);
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
 }
 
-/* Adaptive Light-Background Header Mode (when scrolled onto white/light sections) */
+/* Adaptive Light-Background Header Mode:
+   Keep header & glass pill background identical to hero; switch logo text & nav text to dark navy */
 .site-header.is-light-surface {
   padding-top: 0.72rem;
   padding-bottom: 0.72rem;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border-bottom-color: rgba(8, 36, 66, 0.1);
-  box-shadow: 0 10px 30px rgba(6, 28, 48, 0.08);
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
 }
 
 @keyframes headerFadeIn {
@@ -438,59 +435,34 @@ img {
   text-shadow: 0 0 16px rgba(107, 228, 242, 0.35);
 }
 
-/* Light-surface overrides for nav pill & header CTA */
-.site-header.is-light-surface .nav-glass-pill {
-  background: linear-gradient(
-    145deg,
-    rgba(232, 245, 252, 0.85) 0%,
-    rgba(218, 238, 248, 0.72) 100%
-  );
-  border-color: rgba(12, 82, 118, 0.16);
-  box-shadow:
-    0 8px 24px rgba(6, 28, 48, 0.08),
-    inset 0 1px 1px rgba(255, 255, 255, 0.92);
-}
-
-.site-header.is-light-surface .nav-pill-indicator {
-  background: linear-gradient(
-    135deg,
-    rgba(39, 194, 214, 0.24) 0%,
-    rgba(18, 138, 168, 0.16) 100%
-  );
-  border-color: rgba(20, 158, 184, 0.42);
-  box-shadow: 0 4px 14px rgba(20, 158, 184, 0.16);
-}
-
+/* Light-surface overrides: keep nav glass pill & header bg same as hero; update text colors only */
 .site-header.is-light-surface .nav-link {
-  color: rgba(8, 36, 66, 0.76);
+  color: rgba(6, 33, 54, 0.86);
   text-shadow: none;
 }
 
 .site-header.is-light-surface .nav-link:hover,
 .site-header.is-light-surface .nav-link.is-active {
-  color: #052038;
+  color: #04192c;
   text-shadow: none;
 }
 
 .site-header.is-light-surface .btn-header-cta {
   color: #062136;
-  border-color: rgba(8, 36, 66, 0.24);
-  background: rgba(240, 248, 253, 0.82);
+  border-color: rgba(6, 33, 54, 0.34);
 }
 
 .site-header.is-light-surface .btn-header-cta .icon-calendar {
-  color: #0e8ea4;
+  color: #0b6f86;
 }
 
 .site-header.is-light-surface .btn-header-cta:hover {
   border-color: #16a4be;
-  background: rgba(224, 246, 252, 0.96);
-  box-shadow: 0 6px 20px rgba(22, 164, 190, 0.18);
+  box-shadow: 0 0 20px rgba(22, 164, 190, 0.22);
 }
 
 .site-header.is-light-surface .mobile-menu-toggle {
-  border-color: rgba(8, 36, 66, 0.22);
-  background: rgba(240, 248, 253, 0.85);
+  border-color: rgba(6, 33, 54, 0.28);
 }
 
 .site-header.is-light-surface .hamburger-line {
@@ -682,12 +654,27 @@ img {
 }
 
 .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   font-size: clamp(0.76rem, 1vw, 0.875rem);
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--cyan-primary);
   margin-bottom: 1.05rem;
+}
+
+.eyebrow-dash {
+  display: none;
+  width: 24px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(58, 217, 236, 0.85), rgba(58, 217, 236, 0.15));
+}
+
+.mobile-br {
+  display: none;
 }
 
 .hero-title {
@@ -800,6 +787,13 @@ img {
   font-weight: 500;
   color: rgba(255, 255, 255, 0.92);
   transition: color 0.25s ease;
+}
+
+.btn-secondary .icon-play-circle {
+  display: none;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
 }
 
 .btn-secondary .icon-arrow {
@@ -1960,46 +1954,98 @@ img {
     min-height: 100svh;
   }
 
+  /* Performance: remove heavy mobile blur/filter passes and continuous GPU loops */
+  .hero-cyan-glow,
+  .glass-card-aura,
+  .about-ambient-glow,
+  .about-decor-joint {
+    display: none !important;
+  }
+
   .hero-bg-image {
-    object-position: 74% 12%;
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+    object-position: 86% 10%;
+  }
+
+  .geo-block,
+  .status-dot,
+  .about-bone-badge {
+    animation: none !important;
+  }
+
+  .logo-emblem,
+  .pillar-icon {
+    filter: none !important;
+  }
+
+  .logo-wordmark {
+    filter: brightness(0) invert(1);
+  }
+
+  .site-header.is-light-surface .logo-wordmark {
+    filter: none;
+  }
+
+  .site-header.is-scrolled,
+  .site-header.is-light-surface,
+  .mobile-menu-toggle,
+  .about-mini-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .site-header.is-scrolled,
+  .site-header.is-light-surface {
+    background: transparent;
   }
 
   .hero-scrim-desktop {
     display: none;
   }
 
-  /* Smooth vertical + radial mobile scrim: keeps surgical lights & surgeon visible at top-right
-     while ensuring crystal-clear readability for stacked content below */
+  /* Left-side atmospheric dark scrim + subtle top/bottom vignette matching mobile reference:
+     keeps surgical lamp & surgeon crisp on the right while giving text high contrast on the left */
   .hero-scrim-mobile {
     display: block;
     position: absolute;
     inset: 0;
     background:
       linear-gradient(
-        180deg,
-        rgba(3, 21, 36, 0.62) 0%,
-        rgba(3, 21, 36, 0.72) 28%,
-        rgba(3, 21, 36, 0.9) 56%,
-        rgba(3, 21, 36, 0.97) 78%,
-        #031524 100%
+        90deg,
+        rgba(3, 21, 36, 0.96) 0%,
+        rgba(3, 21, 36, 0.84) 36%,
+        rgba(3, 21, 36, 0.34) 58%,
+        rgba(3, 21, 36, 0.06) 85%,
+        transparent 100%
       ),
       linear-gradient(
-        90deg,
-        rgba(3, 21, 36, 0.72) 0%,
-        rgba(3, 21, 36, 0.25) 65%,
-        transparent 100%
+        180deg,
+        rgba(3, 21, 36, 0.56) 0%,
+        transparent 22%,
+        transparent 72%,
+        rgba(3, 21, 36, 0.82) 100%
       );
   }
 
+  .hero-vignette-top,
+  .hero-vignette-bottom {
+    opacity: 0.45;
+  }
+
   .hero-main {
-    align-items: flex-start;
-    padding-top: clamp(6rem, 14vh, 7.5rem);
-    padding-bottom: 3rem;
+    align-items: stretch;
+    padding-top: clamp(7.25rem, 16vh, 9rem);
+    padding-bottom: clamp(1.75rem, 4vh, 2.75rem);
   }
 
   .hero-grid {
+    flex: 1;
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    align-content: space-between;
+    gap: clamp(2.25rem, 6vh, 3.5rem);
   }
 
   .hero-content {
@@ -2010,46 +2056,133 @@ img {
     display: none;
   }
 
-  .hero-card-wrap {
-    padding-top: 0;
-    justify-content: flex-start;
+  .mobile-br {
+    display: inline;
   }
 
+  .hero-card-wrap {
+    padding-top: 0;
+    padding-left: 0;
+    justify-content: center;
+  }
+
+  /* Sleek 3-Column Horizontal Glassmorphism Strip matching mobile reference */
   .glass-card {
     max-width: 100%;
-    padding: 1.25rem;
+    padding: 1.05rem 0.55rem;
+    border-radius: 18px;
+    border: 1px solid rgba(145, 224, 248, 0.38);
+    background: linear-gradient(
+      155deg,
+      rgba(44, 124, 174, 0.34) 0%,
+      rgba(12, 54, 90, 0.56) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 18px 36px rgba(2, 12, 24, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
     animation: none;
   }
 
-  .pillar-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  .pillar-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.7rem;
-    padding: 0.85rem;
-  }
-
-  .pillar-chevron {
+  .glass-card::before {
     display: none;
   }
 
-  .pillar-title {
-    font-size: 0.95rem;
+  .glass-card-shine,
+  .about-glass-shine {
+    display: none;
   }
 
-  .pillar-caption {
-    font-size: 0.74rem;
+  .about-glass-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .about-portrait-frame {
+    clip-path: none;
+  }
+
+  .glass-card-header {
+    display: none !important;
+  }
+
+  .pillar-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+  }
+
+  .pillar-item {
+    position: relative;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center;
+    text-align: center;
+    gap: 0.55rem;
+    padding: 0.25rem 0.4rem;
+    background: none !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
+  }
+
+  .pillar-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 16%;
+    height: 68%;
+    width: 1px;
+    background: rgba(162, 232, 252, 0.26);
+  }
+
+  .pillar-item:hover {
+    transform: translateY(-2px);
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .pillar-icon-box {
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .pillar-item:hover .pillar-icon-box {
+    transform: scale(1.08);
+    box-shadow: none !important;
+  }
+
+  .pillar-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pillar-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .pillar-caption,
+  .pillar-chevron {
+    display: none !important;
+  }
+
+  .pillar-title {
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.28;
+    margin-bottom: 0;
   }
 
   .geo-blocks {
-    width: 220px;
-    height: 150px;
-    opacity: 0.65;
+    width: 210px;
+    height: 140px;
+    opacity: 0.55;
   }
 
   .about-section {
@@ -2072,66 +2205,125 @@ img {
   .logo-composite,
   .site-header.is-scrolled .logo-composite,
   .site-header.is-light-surface .logo-composite {
-    height: 46px;
+    height: 44px;
+  }
+
+  /* Frame surgeon cleanly on the right half on portrait phone screens */
+  .hero-bg-image {
+    position: absolute;
+    top: 0;
+    right: -28px;
+    left: auto;
+    width: 92%;
+    height: 86%;
+    object-fit: cover;
+    object-position: 92% 8%;
+    -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 66%, transparent 98%);
   }
 
   .hero-main {
-    padding-top: clamp(5.3rem, 13vh, 6.5rem);
-    padding-bottom: 2.5rem;
+    padding-top: clamp(7.5rem, 18vh, 9.5rem);
+    padding-bottom: 2rem;
+  }
+
+  .hero-grid {
+    gap: clamp(2rem, 5vh, 3rem);
   }
 
   .hero-eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    margin-bottom: 0.75rem;
+    font-size: 0.69rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.85rem;
+  }
+
+  .eyebrow-dash {
+    display: inline-block;
   }
 
   .hero-title {
-    font-size: clamp(2.05rem, 9.2vw, 2.75rem);
-    margin-bottom: 1rem;
+    max-width: min(252px, 62vw);
+    font-size: clamp(1.92rem, 8.1vw, 2.45rem);
+    line-height: 1.12;
+    margin-bottom: 0.95rem;
   }
 
   .hero-subtitle {
-    font-size: 0.96rem;
-    margin-bottom: 1.65rem;
+    max-width: min(232px, 58vw);
+    font-size: 0.88rem;
+    line-height: 1.54;
+    margin-bottom: 1.45rem;
   }
 
   .hero-ctas {
     flex-direction: column;
-    align-items: stretch;
-    gap: 0.95rem;
+    align-items: flex-start;
+    gap: 0.8rem;
   }
 
-  .btn-primary {
-    width: 100%;
+  .hero-ctas .btn-primary {
+    width: auto;
     justify-content: center;
-    padding: 0.92rem 1.5rem;
+    padding: 0.82rem 1.45rem;
+    font-size: 0.9rem;
   }
 
-  .btn-secondary {
-    justify-content: center;
-    padding-block: 0.6rem;
+  .hero-ctas .btn-secondary {
+    padding: 0.66rem 1.35rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(110, 224, 240, 0.44);
+    background: rgba(5, 27, 46, 0.72);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    font-size: 0.88rem;
+    color: var(--text-white);
   }
 
-  /* On compact phones, clean vertical stack inside glass card */
+  .hero-ctas .btn-secondary:hover {
+    border-color: rgba(110, 224, 240, 0.82);
+    background: rgba(14, 56, 86, 0.7);
+  }
+
+  .hero-ctas .btn-secondary .icon-play-circle {
+    display: inline-block;
+  }
+
+  .hero-ctas .btn-secondary .icon-arrow {
+    display: none;
+  }
+
+  /* Keep 3-column horizontal glassmorphism card strip on phone */
+  .glass-card {
+    padding: 1rem 0.35rem;
+    border-radius: 18px;
+  }
+
   .pillar-list {
-    grid-template-columns: 1fr;
-    gap: 0.68rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
   }
 
   .pillar-item {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.72rem 0.78rem;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.3rem;
   }
 
-  .pillar-chevron {
-    display: block;
+  .pillar-icon {
+    width: 30px;
+    height: 30px;
   }
 
-  .pillar-title br {
-    display: none;
+  .pillar-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .pillar-title {
+    font-size: 0.76rem;
+    line-height: 1.25;
   }
 
   .form-grid-2 {
