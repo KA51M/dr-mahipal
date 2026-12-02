@@ -66,8 +66,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector("#desktopNav .nav-link.is-active") || desktopNavLinks[0];
 
   if (desktopNav && navPillIndicator && desktopNavLinks.length) {
-    // Initialize position after fonts/layout settle
+    // Initialize position immediately and re-align after web fonts/layout settle
     requestAnimationFrame(() => positionNavIndicator(getActiveDesktopLink()));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => positionNavIndicator(getActiveDesktopLink()));
+    }
     window.addEventListener("load", () => positionNavIndicator(getActiveDesktopLink()));
     window.addEventListener("resize", () => positionNavIndicator(getActiveDesktopLink()));
 
@@ -94,26 +97,28 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // 2.5. Zero-Reflow Scroll-Adaptive Header (Dark Hero <-> Light Surface)
+  // 2.5. Zero-Reflow Scroll-Adaptive Header (Dark <-> Light Surface Bands)
   // ---------------------------------------------------------------------------
   const siteHeader = document.getElementById("siteHeader");
-  const heroSection = document.querySelector(".hero");
-  const siteFooter = document.getElementById("footer");
-  const lightSections = document.querySelectorAll('[data-header-theme="light"]');
+  const themedNodes = Array.from(document.querySelectorAll("[data-header-theme]"));
 
-  let heroThreshold = 600;
-  let footerThreshold = Infinity;
+  let themedBands = [];
+  let headerProbeOffset = 50;
   let lastScrolled = null;
   let lastLight = null;
 
   const measureThreshold = () => {
     const headerH = siteHeader ? siteHeader.offsetHeight : 72;
-    if (heroSection) {
-      heroThreshold = Math.max(200, heroSection.offsetTop + heroSection.offsetHeight - Math.round(headerH * 0.7));
-    }
-    if (siteFooter) {
-      footerThreshold = siteFooter.offsetTop - Math.round(headerH * 0.7);
-    }
+    headerProbeOffset = Math.round(headerH * 0.65);
+    themedBands = themedNodes.map((el) => {
+      const rect = el.getBoundingClientRect();
+      const top = rect.top + (window.scrollY || window.pageYOffset || 0);
+      return {
+        top,
+        bottom: top + el.offsetHeight,
+        theme: el.getAttribute("data-header-theme"),
+      };
+    });
   };
 
   const applyHeaderClasses = (scrolled, isLight) => {
@@ -121,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (scrolled !== lastScrolled || isLight !== lastLight) {
       lastScrolled = scrolled;
       lastLight = isLight;
-      siteHeader.classList.toggle("is-scrolled", scrolled && !isLight);
+      siteHeader.classList.toggle("is-scrolled", scrolled);
       siteHeader.classList.toggle("is-light-surface", isLight);
     }
   };
@@ -131,7 +136,21 @@ document.addEventListener("DOMContentLoaded", () => {
     headerTicking = false;
     const y = window.scrollY || window.pageYOffset || 0;
     const scrolled = y > 24;
-    const isLight = lightSections.length > 0 && y >= heroThreshold && y < footerThreshold;
+    const probeY = y + headerProbeOffset;
+
+    let activeBand = themedBands[0];
+    for (let i = 0; i < themedBands.length; i += 1) {
+      const band = themedBands[i];
+      if (probeY >= band.top && probeY < band.bottom) {
+        activeBand = band;
+        break;
+      }
+      if (probeY >= band.top) {
+        activeBand = band;
+      }
+    }
+
+    const isLight = Boolean(activeBand && activeBand.theme === "light");
     applyHeaderClasses(scrolled, isLight);
   };
 
