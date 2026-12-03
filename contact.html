@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Clinic | Dr. Mahipal Padhiyar — Orthopedic Surgeon</title>
+  <meta
+    name="description"
+    content="Contact Dr. Mahipal Padhiyar's orthopedic clinic in Valsad, Gujarat. Send an inquiry, view clinic hours, explore location directions, and read patient FAQs."
+  />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=20261203a" />
+</head>
+<body class="contact-page">
+  <!-- ==================== FIXED ADAPTIVE HEADER / NAVBAR ==================== -->
+  <header class="site-header is-light-surface" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Dr. Mahipal Padhiyar Home">
+        <div class="logo-composite">
+          <img
+            src="logo.png"
+            alt="Dr. Mahipal Padhiyar Logo"
+            class="logo-layer logo-emblem"
+          />
+          <img
+            src="logo.png"
+            alt=""
+            aria-hidden="true"
+            class="logo-layer logo-wordmark"
+          />
+        </div>
+      </a>
+
+      <!-- Desktop Navigation inside Glassmorphism Pill Card -->
+      <nav class="desktop-nav nav-glass-pill" id="desktopNav" aria-label="Primary Navigation">
+        <span class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></span>
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn-header-cta"
+          data-open-booking
+          aria-label="Book Appointment"
+        >
+          <svg class="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+            <line x1="16" y1="2.5" x2="16" y2="6"></line>
+            <line x1="8" y1="2.5" x2="8" y2="6"></line>
+            <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"></path>
+          </svg>
+          <span>Book Appointment</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="16" y2="10"></line>
+            <polyline points="11 5 16 10 11 15"></polyline>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <nav aria-label="Mobile Navigation">
+          <ul class="mobile-nav-list">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About</a></li>
+            <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+            <li><a href="contact.html" class="mobile-nav-link is-active" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="btn-primary mobile-drawer-cta" data-open-booking>
+          <span>Book an Appointment</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="16" y2="10"></line>
+            <polyline points="11 5 16 10 11 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- ==================== LIGHT EDITORIAL CONTACT SECTION + PARALLEL VALSAD MAP & FAQS ==================== -->
+    <section
+      class="contact-editorial-section"
+      id="contact-section"
+      data-header-theme="light"
+      aria-labelledby="contactHeading"
+    >
+      <div class="contact-editorial-bg" aria-hidden="true">
+        <div class="contact-glow contact-glow--tr"></div>
+        <div class="contact-glow contact-glow--bl"></div>
+      </div>
+
+      <div class="container contact-container">
+        <!-- 1. Unified Light Editorial Split Card (Navy Anchor Panel + White Inquiry Form) -->
+        <div class="contact-editorial-card">
+          <!-- Left Deep Navy Anchor Panel -->
+          <aside class="contact-navy-panel" aria-label="Clinic Contact Information">
+            <svg class="contact-navy-ornament" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+              <circle cx="155" cy="155" r="95" stroke="#18B6B5" stroke-width="1.2" stroke-opacity="0.35" />
+              <circle cx="155" cy="155" r="64" stroke="#3AD9EC" stroke-width="1" stroke-dasharray="5 6" stroke-opacity="0.3" />
+            </svg>
+
+            <div class="contact-navy-top">
+              <span class="contact-navy-eyebrow">ORTHOPEDIC CLINIC · VALSAD</span>
+              <h1 class="contact-navy-title" id="contactHeading">Clinic &amp; Contact</h1>
+              <p class="contact-navy-desc">
+                Compassionate consultation and evidence-based care for joint, spine, and sports recovery.
+              </p>
+            </div>
+
+            <ul class="contact-info-list">
+              <li class="contact-info-row">
+                <span class="contact-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.8 3.5h3l1.4 3.5-1.8 1.5a11 11 0 0 0 5.1 5.1L13 11.8l3.5 1.4v3a1.5 1.5 0 0 1-1.6 1.5A13 13 0 0 1 2.3 5.1 1.5 1.5 0 0 1 3.8 3.5Z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-info-label">Appointments &amp; Desk</span>
+                  <span class="contact-info-val">+91 XX XXXX XXXX</span>
+                </div>
+              </li>
+
+              <li class="contact-info-row">
+                <span class="contact-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                    <polyline points="3.2 5.4 10 10.8 16.8 5.4" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-info-label">Email Consultation</span>
+                  <a href="mailto:consult@drmahipalortho.com" class="contact-info-val contact-info-link">
+                    consult@drmahipalortho.com
+                  </a>
+                </div>
+              </li>
+
+              <li class="contact-info-row">
+                <span class="contact-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 17.5s5.5-4.7 5.5-9a5.5 5.5 0 1 0-11 0c0 4.3 5.5 9 5.5 9Z" />
+                    <circle cx="10" cy="8.5" r="2" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-info-label">Location</span>
+                  <span class="contact-info-val">Valsad, Gujarat</span>
+                </div>
+              </li>
+
+              <li class="contact-info-row">
+                <span class="contact-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10" cy="10" r="7.5" />
+                    <polyline points="10 6 10 10 12.8 11.6" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-info-label">Consultation Hours</span>
+                  <span class="contact-info-val">Mon – Sat: 9:00 AM – 6:00 PM</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="contact-navy-footer">
+              <a href="#location-faq" class="contact-map-jump">
+                <span>View Valsad Map &amp; FAQs</span>
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="9" y1="3.5" x2="9" y2="14.5"></line>
+                  <polyline points="4.5 10 9 14.5 13.5 10"></polyline>
+                </svg>
+              </a>
+            </div>
+          </aside>
+
+          <!-- Right Editorial Inquiry Form -->
+          <div class="contact-form-panel">
+            <div class="contact-form-head">
+              <h2 class="contact-form-title">Tell Us How We Can Help</h2>
+              <p class="contact-form-sub">
+                Select a care area below or send a direct inquiry to our care coordinator.
+              </p>
+            </div>
+
+            <form class="contact-editorial-form" id="contactPageForm">
+              <div class="contact-fields-grid">
+                <div class="contact-field">
+                  <label class="contact-field-label" for="contactName">Full Name</label>
+                  <input
+                    class="contact-field-input"
+                    id="contactName"
+                    type="text"
+                    placeholder="Enter your full name"
+                    required
+                  />
+                </div>
+
+                <div class="contact-field">
+                  <label class="contact-field-label" for="contactPhone">Phone Number</label>
+                  <input
+                    class="contact-field-input"
+                    id="contactPhone"
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="contact-fields-grid">
+                <div class="contact-field">
+                  <label class="contact-field-label" for="contactConcern">Concern / Condition</label>
+                  <select class="contact-field-input contact-field-select" id="contactConcern" required>
+                    <option value="Joint Pain (Knee & Hip)">Joint Pain (Knee &amp; Hip)</option>
+                    <option value="Sports Injury & Arthroscopy">Sports Injury &amp; Arthroscopy</option>
+                    <option value="Spine & Back Care">Spine &amp; Back Care</option>
+                    <option value="Fracture & Trauma Care">Fracture &amp; Trauma Care</option>
+                    <option value="Shoulder, Hand & Wrist">Shoulder, Hand &amp; Wrist</option>
+                    <option value="Second Opinion / General">Second Opinion / General</option>
+                  </select>
+                </div>
+
+                <div class="contact-field">
+                  <label class="contact-field-label" for="contactDate">Preferred Date</label>
+                  <input
+                    class="contact-field-input"
+                    id="contactDate"
+                    type="date"
+                  />
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label class="contact-field-label" for="contactMessage">Brief Message</label>
+                <textarea
+                  class="contact-field-input contact-field-textarea"
+                  id="contactMessage"
+                  rows="2"
+                  placeholder="Share symptoms or preferred consultation time..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="contact-form-actions">
+                <span class="contact-privacy-note">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="8" width="10" height="7.5" rx="1.5" />
+                    <path d="M6.5 8V5.8a2.5 2.5 0 0 1 5 0V8" />
+                  </svg>
+                  Private &amp; confidential patient inquiry
+                </span>
+
+                <button type="submit" class="btn-contact-submit">
+                  <span>Submit Inquiry</span>
+                  <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="10" x2="16" y2="10"></line>
+                    <polyline points="11 5 16 10 11 15"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <p class="contact-form-status" id="contactPageStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- 2. Parallel Row: Valsad Map + Patient FAQs -->
+        <div class="contact-parallel-row" id="location-faq">
+          <!-- Left: Valsad Location Map -->
+          <div class="contact-parallel-card contact-map-card">
+            <div class="parallel-card-head">
+              <div>
+                <span class="parallel-eyebrow">CLINIC LOCATION</span>
+                <h2 class="parallel-title">Valsad, Gujarat</h2>
+              </div>
+              <a
+                href="https://maps.google.com/?q=Valsad,+Gujarat,+India"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-external-link"
+              >
+                <span>Open Maps</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3.5H3.5v9h9V10" />
+                  <path d="M8.5 7.5 13 3" />
+                  <polyline points="9.5 3 13 3 13 6.5" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="contact-map-frame-wrap">
+              <iframe
+                title="Valsad, Gujarat Location Map"
+                src="https://www.google.com/maps?q=Valsad,+Gujarat,+India&z=13&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Right: Patient FAQs -->
+          <div class="contact-parallel-card contact-faq-card">
+            <div class="parallel-card-head">
+              <div>
+                <span class="parallel-eyebrow">PATIENT GUIDANCE</span>
+                <h2 class="parallel-title">Frequently Asked Questions</h2>
+              </div>
+            </div>
+
+            <div class="faq-accordion" id="contactFaqAccordion">
+              <div class="faq-item is-open">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>Do I need a prior referral to book an appointment?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel">
+                  <p>
+                    No referral is required. You can book directly online or call the clinic desk for new consultations, joint evaluations, or second opinions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What reports should I bring for my first visit?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel">
+                  <p>
+                    Please bring any recent X-rays, MRI or CT scans, blood test reports, and a list of current medications so Dr. Padhiyar can review your history thoroughly.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Are non-surgical treatment options offered first?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel">
+                  <p>
+                    Yes. We prioritize conservative management—targeted physiotherapy, joint preservation, and guided medication—and recommend surgery only when clearly beneficial.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How soon can urgent fractures or sports injuries be seen?</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="faq-panel">
+                  <p>
+                    Same-day priority slots are reserved during clinic hours (Mon–Sat, 9 AM – 6 PM) for acute sprains, trauma, and fracture evaluations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="footer" data-header-theme="dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo footer-logo" aria-label="Dr. Mahipal Padhiyar Home">
+            <div class="logo-composite">
+              <img
+                src="logo.png"
+                alt="Dr. Mahipal Padhiyar Logo"
+                class="logo-layer logo-emblem"
+              />
+              <img
+                src="logo.png"
+                alt=""
+                aria-hidden="true"
+                class="logo-layer logo-wordmark"
+              />
+            </div>
+          </a>
+
+          <p class="footer-brand-desc">
+            Dedicated to compassionate, evidence-based joint and bone care.
+            Delivering advanced surgical precision and personalized rehabilitation
+            for long-term mobility and wellness.
+          </p>
+
+          <div class="footer-status-pill">
+            <span class="footer-status-dot" aria-hidden="true"></span>
+            <span>ACTIVE CLINICAL PRACTICE</span>
+          </div>
+        </div>
+
+        <div class="footer-col footer-nav-col">
+          <h3 class="footer-col-title">Quick Navigation</h3>
+          <ul class="footer-link-list">
+            <li>
+              <a href="index.html" class="footer-nav-link">
+                <svg class="footer-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <polyline points="9.5 4.5 13 8 9.5 11.5"></polyline>
+                </svg>
+                <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="about.html" class="footer-nav-link">
+                <svg class="footer-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <polyline points="9.5 4.5 13 8 9.5 11.5"></polyline>
+                </svg>
+                <span>About Dr. Padhiyar</span>
+              </a>
+            </li>
+            <li>
+              <a href="services.html" class="footer-nav-link">
+                <svg class="footer-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <polyline points="9.5 4.5 13 8 9.5 11.5"></polyline>
+                </svg>
+                <span>Orthopedic Services</span>
+              </a>
+            </li>
+            <li>
+              <a href="contact.html" class="footer-nav-link">
+                <svg class="footer-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <polyline points="9.5 4.5 13 8 9.5 11.5"></polyline>
+                </svg>
+                <span>Contact &amp; Clinic</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="footer-nav-link footer-nav-btn" data-open-booking>
+                <svg class="footer-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <polyline points="9.5 4.5 13 8 9.5 11.5"></polyline>
+                </svg>
+                <span>Appointment Request</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-focus-col">
+          <h3 class="footer-col-title">Key Focus Areas</h3>
+          <ul class="footer-focus-list">
+            <li>
+              <svg class="footer-check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="7.2" />
+                <polyline points="6 9.2 8 11.2 12.2 7" />
+              </svg>
+              <span>Knee &amp; Hip Replacement</span>
+            </li>
+            <li>
+              <svg class="footer-check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="7.2" />
+                <polyline points="6 9.2 8 11.2 12.2 7" />
+              </svg>
+              <span>Sports Injuries &amp; Arthroscopy</span>
+            </li>
+            <li>
+              <svg class="footer-check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="7.2" />
+                <polyline points="6 9.2 8 11.2 12.2 7" />
+              </svg>
+              <span>Shoulder &amp; Spine Care</span>
+            </li>
+            <li>
+              <svg class="footer-check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="7.2" />
+                <polyline points="6 9.2 8 11.2 12.2 7" />
+              </svg>
+              <span>Arthritis Management</span>
+            </li>
+            <li>
+              <svg class="footer-check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="7.2" />
+                <polyline points="6 9.2 8 11.2 12.2 7" />
+              </svg>
+              <span>Fracture &amp; Trauma Care</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-col">
+          <h3 class="footer-col-title">Clinic &amp; Appointments</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.8 3.5h3l1.4 3.5-1.8 1.5a11 11 0 0 0 5.1 5.1L13 11.8l3.5 1.4v3a1.5 1.5 0 0 1-1.6 1.5A13 13 0 0 1 2.3 5.1 1.5 1.5 0 0 1 3.8 3.5Z" />
+                </svg>
+              </span>
+              <div>
+                <span class="footer-contact-label">EMERGENCY &amp; APPOINTMENTS</span>
+                <span class="footer-contact-value">+91 XX XXXX XXXX</span>
+              </div>
+            </li>
+
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                  <polyline points="3.2 5.4 10 10.8 16.8 5.4" />
+                </svg>
+              </span>
+              <div>
+                <span class="footer-contact-label">EMAIL CONSULTATION</span>
+                <a href="mailto:consult@drmahipalortho.com" class="footer-contact-value footer-contact-link">
+                  consult@drmahipalortho.com
+                </a>
+              </div>
+            </li>
+
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 17.5s5.5-4.7 5.5-9a5.5 5.5 0 1 0-11 0c0 4.3 5.5 9 5.5 9Z" />
+                  <circle cx="10" cy="8.5" r="2" />
+                </svg>
+              </span>
+              <div>
+                <span class="footer-contact-label">CLINIC ADDRESS</span>
+                <span class="footer-contact-value">Valsad, Gujarat</span>
+              </div>
+            </li>
+
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="10" r="7.5" />
+                  <polyline points="10 6 10 10 12.8 11.6" />
+                </svg>
+              </span>
+              <div>
+                <span class="footer-contact-label">CONSULTATION HOURS</span>
+                <span class="footer-contact-value">Mon - Sat: 9:00 AM - 6:00 PM</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 Dr. Mahipal Padhiyar. All rights reserved.
+        </p>
+        <p class="footer-tagline">Orthopedic &amp; Joint Care Specialist</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPOINTMENT MODAL ==================== -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-glass">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="modal-eyebrow">CONSULTATION REQUEST</span>
+      <h2 class="modal-title" id="modalTitle">Book an Appointment</h2>
+      <p class="modal-desc">
+        Schedule a consultation with Dr. Mahipal Padhiyar for personalized orthopedic care.
+      </p>
+
+      <form class="booking-form" id="bookingForm">
+        <div class="form-row">
+          <label class="form-label" for="patientName">Full Name</label>
+          <input class="form-input" id="patientName" type="text" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="form-label" for="patientPhone">Phone Number</label>
+            <input class="form-input" id="patientPhone" type="tel" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="preferredDate">Preferred Date</label>
+            <input class="form-input" id="preferredDate" type="date" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="concernType">Concern / Specialty</label>
+          <select class="form-input" id="concernType">
+            <option value="joint">Knee &amp; Hip Care</option>
+            <option value="sports">Shoulder &amp; Sports Care</option>
+            <option value="spine">Spine &amp; Fracture Care</option>
+            <option value="hand">Hand &amp; Wrist Care</option>
+            <option value="general">General Orthopedic Consultation</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary modal-submit">
+          <span class="btn-label">Confirm Request</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="10" x2="16" y2="10"></line>
+            <polyline points="11 5 16 10 11 15"></polyline>
+          </svg>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261203a"></script>
+</body>
+</html>
